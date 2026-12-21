@@ -41,3 +41,13 @@ Tomorrow the company dances. I have not yet seen them take a single step, and so
 For tonight it is enough to report that in a town the maps have given up on, a handful of men keep a wooden floor alive on a bed of doomsday springs, in the belief that the right kind of difficulty makes a dancer last. I came four days to disagree with them. I find, on the eve of the performance, that I have not yet decided to.
 
 — *R. A. P.*
+
+---
+
+## From the gallery
+
+*Fictional reader comments*
+
+**Balcony Standee** · I remember the first winter they brought the grey rolls to Zarya. We lost the sound of the mazurka overnight. I was sorry about that. My sister, who danced it six evenings a week, was delighted.
+
+**The Ergonomist** · I wish you’d asked the men how often they replace a spring. From my seat at the dress rehearsal I could see the water in the conductor’s glass tremble when the girls came down on the left. On the right, scarcely a ripple.
