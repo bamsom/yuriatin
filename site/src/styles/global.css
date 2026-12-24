@@ -103,3 +103,8 @@ article.review p > img {
   height: auto;
   margin: 2rem auto 0;
 }
+
+/* Blue Fork's two stage views form a monochrome pair. The marquee stays in color. */
+article.review img:is([src*="/atrium."], [src*="/battle."]) {
+  filter: grayscale(100%);
+}
