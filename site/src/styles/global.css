@@ -96,3 +96,10 @@ article.review img.feature {
 [data-theme="constructivist"] article.review img.feature {
   border: 4px solid var(--ink); border-radius: 0;
 }
+
+article.review p > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 2rem auto 0;
+}

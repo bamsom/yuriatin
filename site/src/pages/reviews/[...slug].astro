@@ -50,7 +50,7 @@ function stars(rating: number): string {
       )}
     </p>
 
-    {d.kind === 'dispatch' && (
+    {d.kind === 'dispatch' && !d.illustrated && (
       <img
         class="feature"
         src={`${base}/img/logo.jpg`}

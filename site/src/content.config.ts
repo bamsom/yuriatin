@@ -37,6 +37,7 @@ const reviews = defineCollection({
       audioUrl: z.string().url().nullable().optional(),
       // Dispatch identity fields, preserved from the draft.
       column: z.string().optional(),
+      illustrated: z.boolean().default(false),
       dateline: z.string().optional(),
       venue: z.string().optional(),
     })
