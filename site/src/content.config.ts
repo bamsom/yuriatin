@@ -13,9 +13,12 @@ const REVIEW_REQUIRED = ['work', 'workSlug', 'verdict', 'rating'] as const;
 
 const reviews = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/reviews' }),
-  schema: z
+  schema: ({ image }) => z
     .object({
       title: z.string(),
+      summary: z.string().optional(),
+      featured: z.boolean().default(false),
+      thumbnail: image().optional(),
       kind: z.enum(['review', 'dispatch']).default('review'),
       company: z.string(),
       companySlug: z.string(),
