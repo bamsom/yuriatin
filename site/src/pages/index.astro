@@ -8,7 +8,6 @@ const reviews = (await getCollection('reviews')).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
 const latest = reviews[0];
-reviews.sort((a, b) => Number(b.data.featured) - Number(a.data.featured));
 const date = new Intl.DateTimeFormat('en-US', {
   month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
 });
@@ -25,7 +24,6 @@ const date = new Intl.DateTimeFormat('en-US', {
         <a class="entry" href={`${base}/reviews/${id}/`}>
           <div>
             <small>
-              {d.featured && <strong>Featured · </strong>}
               <time datetime={d.pubDate.toISOString().slice(0, 10)}>{date.format(d.pubDate)}</time>
               {' · '}{d.dateline || d.company}
             </small>
@@ -57,7 +55,6 @@ const date = new Intl.DateTimeFormat('en-US', {
   .entry .mark { object-fit: contain; background: #f6f5f2; }
   p, small { color: var(--muted); }
   small { font-size: .75rem; text-transform: uppercase; }
-  small strong { color: var(--accent); }
   h2 { font: bold 1.5625rem/1.1 Georgia, serif; margin: .4rem 0; }
   @media (max-width: 680px) {
     .entry { gap: .75rem; }
