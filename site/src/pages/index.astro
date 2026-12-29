@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 
@@ -6,38 +7,62 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const reviews = (await getCollection('reviews')).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
-
-function stars(rating: number): string {
-  const full = Math.floor(rating);
-  const half = rating - full >= 0.5;
-  return '★'.repeat(full) + (half ? '½' : '') + '☆'.repeat(5 - full - (half ? 1 : 0));
-}
+const latest = reviews[0];
+reviews.sort((a, b) => Number(b.data.featured) - Number(a.data.featured));
+const date = new Intl.DateTimeFormat('en-US', {
+  month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
+});
 ---
 
-<Base title="R. A. Pi — the weekly column">
-  <p>
-    The complete archive of the column, newest first. It is a weekly thing — the
-    <a href={`${base}/rss.xml`}>RSS feed</a> is the proper way to follow it.
-  </p>
-  <ul class="review-list">
-    {reviews.map((r) => (
+<Base title="R. A. Pi — Occasional Dispatches" home latestId={latest?.id}>
+    <div class="intro">
+      <img src={`${base}/img/logo.jpg`} alt="" width="66" height="66" />
+      <p>Occasional dispatches from the ballet of a city that isn’t there.</p>
+    </div>
+  <ul id="archive" aria-label="Dispatch archive">
+    {reviews.map(({ id, data: d }) => (
       <li>
-        <h2><a href={`${base}/reviews/${r.id}/`}>{r.data.title}</a></h2>
-        <p class="meta">
-          {r.data.kind === 'dispatch' ? (
-            <>
-              <span class="verdict dispatch">dispatch</span>
-              &nbsp;· {r.data.company}{r.data.dateline && <> · {r.data.dateline}</>} · {r.data.week}
-            </>
+        <a class="entry" href={`${base}/reviews/${id}/`}>
+          <div>
+            <small>
+              {d.featured && <strong>Featured · </strong>}
+              <time datetime={d.pubDate.toISOString().slice(0, 10)}>{date.format(d.pubDate)}</time>
+              {' · '}{d.dateline || d.company}
+            </small>
+            <h2>{d.title}</h2>
+            <p>{d.summary || [d.company, d.work || d.venue].filter(Boolean).join(' · ')}</p>
+            {d.kind === 'review' && <small>{d.verdict} · {d.rating}/5</small>}
+          </div>
+          {d.thumbnail ? (
+            <Image src={d.thumbnail} width={380} height={250} alt="" />
           ) : (
-            <>
-              <span class={`verdict ${r.data.verdict}`}>{r.data.verdict}</span>
-              &nbsp;<span class="stars">{stars(r.data.rating)}</span>
-              &nbsp;· {r.data.company} · <em>{r.data.work}</em> · {r.data.week}
-            </>
+            <img class="mark" src={`${base}/img/logo.jpg`} alt="" width="572" height="630" />
           )}
-        </p>
+        </a>
       </li>
     ))}
   </ul>
 </Base>
+
+<style>
+  p, ul { margin: 0; }
+  ul { list-style: none; padding: 0; }
+  .intro, .entry { display: flex; align-items: center; padding: 1.25rem 0; }
+  a { color: inherit; text-decoration: none; }
+  .entry:hover h2 { text-decoration: underline; text-underline-offset: 3px; }
+  .intro { gap: 1rem; }
+  .intro img { border-radius: 50%; border: 1px solid var(--rule); object-fit: cover; }
+  .entry { border-top: 1px solid var(--rule); justify-content: space-between; gap: 1.4rem; }
+  .entry img { flex: none; width: 24%; height: 7.25rem; object-fit: cover; border-radius: 5px; }
+  .entry .mark { object-fit: contain; background: #f6f5f2; }
+  p, small { color: var(--muted); }
+  small { font-size: .75rem; text-transform: uppercase; }
+  small strong { color: var(--accent); }
+  h2 { font: bold 1.5625rem/1.1 Georgia, serif; margin: .4rem 0; }
+  @media (max-width: 680px) {
+    .entry { gap: .75rem; }
+    h2 { font-size: 1.25rem; }
+    p { font-size: .9375rem; }
+    .entry img { height: 5.3rem; }
+  }
+</style>

@@ -1,0 +1,14 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const destination = `${base}/reviews/sound-footing/#the-extra-place`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0;url=${destination}`} />
+    <link rel="canonical" href={new URL(destination, Astro.site)} />
+    <title>The Extra Place — Sound Footing</title>
+  </head>
+  <body><a href={destination}>Read The Extra Place in Sound Footing</a></body>
+</html>

@@ -1,5 +1,7 @@
 ---
 title: "Not Just Another Nutcracker"
+summary: "A glass elevator, a mechanical jaw and a Christmas ballet at a Kentucky shopping mall."
+thumbnail: "../../assets/blue-fork/battle.png"
 kind: "dispatch"
 illustrated: true
 column: "The Far Houses"

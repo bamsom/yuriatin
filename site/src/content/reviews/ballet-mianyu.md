@@ -1,5 +1,8 @@
 ---
 title: "Ballet Mianyu"
+summary: "In Shaoxing, the second cast of Giselle takes tea in the window of a thermal underwear shop."
+thumbnail: "../../assets/east-lake/window.png"
+featured: true
 kind: "dispatch"
 illustrated: true
 column: "The Far Houses"
@@ -11,19 +14,19 @@ dancers: []
 verdict: null
 rating: null
 isoYear: 2026
-isoWeek: 53
-week: "2026-W53"
-pubDate: "2026-12-31"
+isoWeek: 33
+week: "2026-W33"
+pubDate: "2026-08-15"
 audioUrl: null
 ---
-
-For the benefit of those readers who have written to ask what became of the second cast of *Giselle* at the East Lake Ballet, I am happy to report that I found them on Tuesday afternoon in Shaoxing, in the window of a shop selling women’s underwear.
-
-They were having their tea.
 
 ![An older man stops with his bicycle on a crowded shopping street in Shaoxing to look into the enormous Mianyu window, where three dancers are having tea.](../../assets/east-lake/window.png)
 
 *Mianyu, Shaoxing. The gentleman with the bicycle made two passes before deciding to dismount.*
+
+For the benefit of those readers who have written to ask what became of the second cast of *Giselle* at the East Lake Ballet, I am happy to report that I found them on Tuesday afternoon in Shaoxing, in the window of a shop selling women’s underwear.
+
+They were having their tea.
 
 It is a very deep window. Three of the Wilis sat in a row in white camisoles and high-waisted cotton briefs, their pink slippers lined up beneath them. Behind them there was room for a small upright piano, a length of barre and, at the far end, an elderly gentleman on a stepladder attending to the snow. At four the blind came down for twenty minutes. When it went up again we had the second act, from the entrance of the two attendants to the arrival of the gamekeeper, by which time it had become quite difficult to get a bicycle through on the pavement.
 
@@ -77,7 +80,7 @@ On my way back to the hotel I stopped at the shop to price a Wili. The white cot
 
 “You have to make two,” she said.
 
-There is a little space at the foot of this column in which, on the last Thursday of the year, I am generally invited to name the best thing I have seen in the preceding twelve months.
+There is a little space at the foot of this column in which, on the last Thursday of the year, I am generally invited to name the best thing I have seen in the preceding twelve months. It is only August, but I should like to put in my answer now.
 
 A second cast.
 
