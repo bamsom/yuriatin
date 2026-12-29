@@ -17,7 +17,6 @@ const reviews = defineCollection({
     .object({
       title: z.string(),
       summary: z.string().optional(),
-      featured: z.boolean().default(false),
       thumbnail: image().optional(),
       kind: z.enum(['review', 'dispatch']).default('review'),
       company: z.string(),

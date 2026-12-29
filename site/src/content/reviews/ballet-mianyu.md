@@ -2,7 +2,6 @@
 title: "Ballet Mianyu"
 summary: "In Shaoxing, the second cast of Giselle takes tea in the window of a thermal underwear shop."
 thumbnail: "../../assets/east-lake/window.png"
-featured: true
 kind: "dispatch"
 illustrated: true
 column: "The Far Houses"
